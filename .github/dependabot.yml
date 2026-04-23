@@ -1,0 +1,30 @@
+version: 2
+
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Minimum dependency age policy: wait 14 days before opening version-update PRs.
+    # Dependabot security updates are not delayed by cooldown.
+    cooldown:
+      default-days: 14
+    groups:
+      go-modules:
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Minimum dependency age policy: wait 14 days before opening version-update PRs.
+    # GitHub Actions do not use SemVer-aware cooldowns, so use default-days.
+    cooldown:
+      default-days: 14
+    groups:
+      github-actions:
+        patterns:
+          - "*"

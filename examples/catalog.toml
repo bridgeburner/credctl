@@ -1,0 +1,20 @@
+[profiles.personal]
+owner = "user"
+hosts = ["macbook"]
+
+[profiles.personal.env.OPENAI_API_KEY]
+backend = "op"
+ref = "op://Private/OpenAI/api-key"
+
+[profiles.personal.tools.codex]
+env = "CODEX_HOME"
+state_dir = "~/.local/state/credctl/profiles/personal/codex"
+
+[profiles.paperclip-senna]
+owner = "service"
+hosts = ["morpheos-dev-senna"]
+
+[profiles.paperclip-senna.env.OPENAI_API_KEY]
+backend = "gcp-sm"
+ref = "projects/apex-dev/secrets/paperclip-openai-api-key/versions/latest"
+
